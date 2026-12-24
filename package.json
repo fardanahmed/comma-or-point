@@ -1,0 +1,17 @@
+{
+  "name": "comma-or-point",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@duckdb/node-api": "^2.0.1-r.2",
+    "@electric-sql/pglite": "^0.6.4",
+    "@internationalized/number": "^3.6.10",
+    "accounting": "^0.4.1",
+    "currency.js": "^2.0.4",
+    "numeral": "^2.0.6"
+  }
+}
