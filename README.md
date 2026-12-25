@@ -1,6 +1,6 @@
 # Comma or point?
 
-Is 1.234 a little more than one, or one thousand two hundred and thirty-four? In the USA it is the first, in Germany the second. Most programs pick one and don't tell you. This repository writes the same 1,000 amounts the way five countries write them, and lets 34 readers say how much each one is.
+Is 1.234 a little more than one, or one thousand two hundred and thirty-four? In the USA it is the first, in Germany the second. Most programs pick one and don't tell you. This repository writes the same 1,000 amounts the way five countries write them, and lets 36 readers say how much each one is.
 
 The amounts lie between 1 and 1,000,000: 250 below 1,000 and 250 each with four, five and six digits. "Refused" means an error, no number, or a column that stays text.
 
@@ -32,10 +32,12 @@ Nobody told these 23 that the amounts are German. They run as installed or with 
 | PostgreSQL `to_number(text, '999G999D999')` | 0 | 0 | 1000 | 0 | 750 | 0 |
 | DuckDB `read_csv` | 0 | all | 0 | all | 750 | 0 |
 
-These eleven were told:
+These 13 were told, or are written for it:
 
 | Reader | 1,234.56 (USA): wrong | refused | 1.234,56 (Germany): wrong | refused | 1.234 (Germany, whole): wrong | refused |
 |---|---|---|---|---|---|---|
+| Python `float(text.replace('.', '').replace(',', '.'))` | 1000 | 0 | 0 | 0 | 0 | 0 |
+| JavaScript `Number(text.replaceAll('.', '').replace(',', '.'))` | 1000 | 0 | 0 | 0 | 0 | 0 |
 | Babel `parse_decimal`, de_DE | 1000 | 0 | 0 | 0 | 0 | 0 |
 | Babel `parse_decimal`, de_DE, strict | 0 | all | 0 | 0 | 0 | 0 |
 | price-parser, `decimal_separator=','` | 1000 | 0 | 0 | 0 | 0 | 0 |
@@ -61,7 +63,7 @@ What a wrong number looks like, with `parseFloat(text.replace(/,/g, ''))`:
 Four things to take from the tables:
 
 - **Whole amounts are the trap.** With cents, 12 of the 23 readers that weren't told refuse at least some German amounts, so somebody notices. Without cents, not one is refused, and 22 of the 23 get three of four wrong. The two that turn the comma into a point are among them: they fixed the comma and forgot the point.
-- **Say that it is German, and it works.** Ten of the eleven then read both German columns right. polars 2.2.0 has a setting for the comma and none for the point, so it leaves these columns as text. The same setting turns against you with an American file.
+- **Say that it is German, and it works.** Twelve of the 13 read both German columns right, and no library is needed for it. polars 2.2.0 has a setting for the comma and none for the point, so it leaves these columns as text. The same setting turns against you with an American file.
 - **Removing the commas is right for one half of the world only.** It reads all 1,000 American amounts and not one German one with cents.
 - **price-parser is the only one that reads every column of amounts without being told the country.** It takes three digits after the sign for thousands. That goes wrong when they aren't: of 1,000 petrol prices from 1.000 to 1.999 a litre it gets none right, in any country. 1.749 becomes 1749. With `decimal_separator=','` it reads the German prices right.
 
