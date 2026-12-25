@@ -248,6 +248,89 @@
       }
     }
   },
+  "Python float(text.replace('.', '').replace(',', '.'))": {
+    "with cents": {
+      "USA 1,234.56": {
+        "right": 0,
+        "wrong": 1000,
+        "refused": 0
+      },
+      "Germany 1.234,56": {
+        "right": 1000,
+        "wrong": 0,
+        "refused": 0
+      },
+      "France 1 234,56": {
+        "right": 250,
+        "wrong": 0,
+        "refused": 750
+      },
+      "Switzerland 1’234.56": {
+        "right": 0,
+        "wrong": 250,
+        "refused": 750
+      },
+      "India 1,23,456.78": {
+        "right": 0,
+        "wrong": 750,
+        "refused": 250
+      }
+    },
+    "whole amounts": {
+      "USA 1,234.56": {
+        "right": 250,
+        "wrong": 750,
+        "refused": 0
+      },
+      "Germany 1.234,56": {
+        "right": 1000,
+        "wrong": 0,
+        "refused": 0
+      },
+      "France 1 234,56": {
+        "right": 250,
+        "wrong": 0,
+        "refused": 750
+      },
+      "Switzerland 1’234.56": {
+        "right": 250,
+        "wrong": 0,
+        "refused": 750
+      },
+      "India 1,23,456.78": {
+        "right": 250,
+        "wrong": 500,
+        "refused": 250
+      }
+    },
+    "petrol prices": {
+      "USA 1,234.56": {
+        "right": 0,
+        "wrong": 1000,
+        "refused": 0
+      },
+      "Germany 1.234,56": {
+        "right": 1000,
+        "wrong": 0,
+        "refused": 0
+      },
+      "France 1 234,56": {
+        "right": 1000,
+        "wrong": 0,
+        "refused": 0
+      },
+      "Switzerland 1’234.56": {
+        "right": 0,
+        "wrong": 1000,
+        "refused": 0
+      },
+      "India 1,23,456.78": {
+        "right": 0,
+        "wrong": 1000,
+        "refused": 0
+      }
+    }
+  },
   "Babel parse_decimal, en_US": {
     "with cents": {
       "USA 1,234.56": {
@@ -1738,6 +1821,89 @@
       "India 1,23,456.78": {
         "right": 1000,
         "wrong": 0,
+        "refused": 0
+      }
+    }
+  },
+  "JavaScript Number(text.replaceAll('.', '').replace(',', '.'))": {
+    "with cents": {
+      "USA 1,234.56": {
+        "right": 0,
+        "wrong": 1000,
+        "refused": 0
+      },
+      "Germany 1.234,56": {
+        "right": 1000,
+        "wrong": 0,
+        "refused": 0
+      },
+      "France 1 234,56": {
+        "right": 250,
+        "wrong": 0,
+        "refused": 750
+      },
+      "Switzerland 1’234.56": {
+        "right": 0,
+        "wrong": 250,
+        "refused": 750
+      },
+      "India 1,23,456.78": {
+        "right": 0,
+        "wrong": 750,
+        "refused": 250
+      }
+    },
+    "whole amounts": {
+      "USA 1,234.56": {
+        "right": 250,
+        "wrong": 750,
+        "refused": 0
+      },
+      "Germany 1.234,56": {
+        "right": 1000,
+        "wrong": 0,
+        "refused": 0
+      },
+      "France 1 234,56": {
+        "right": 250,
+        "wrong": 0,
+        "refused": 750
+      },
+      "Switzerland 1’234.56": {
+        "right": 250,
+        "wrong": 0,
+        "refused": 750
+      },
+      "India 1,23,456.78": {
+        "right": 250,
+        "wrong": 500,
+        "refused": 250
+      }
+    },
+    "petrol prices": {
+      "USA 1,234.56": {
+        "right": 0,
+        "wrong": 1000,
+        "refused": 0
+      },
+      "Germany 1.234,56": {
+        "right": 1000,
+        "wrong": 0,
+        "refused": 0
+      },
+      "France 1 234,56": {
+        "right": 1000,
+        "wrong": 0,
+        "refused": 0
+      },
+      "Switzerland 1’234.56": {
+        "right": 0,
+        "wrong": 1000,
+        "refused": 0
+      },
+      "India 1,23,456.78": {
+        "right": 0,
+        "wrong": 1000,
         "refused": 0
       }
     }

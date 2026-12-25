@@ -53,6 +53,7 @@ const readers = {
   'JavaScript parseFloat(text)': each(parseFloat),
   "JavaScript parseFloat(text.replace(/,/g, ''))": each((text) => parseFloat(text.replace(/,/g, ''))),
   "JavaScript parseFloat(text.replace(',', '.'))": each((text) => parseFloat(text.replace(',', '.'))),
+  "JavaScript Number(text.replaceAll('.', '').replace(',', '.'))": each((text) => Number(text.replaceAll('.', '').replace(',', '.'))),
   'numeral': each((text) => numeral(text).value()),
   'numeral, locale de': each((text) => {
     numeral.locale('de');

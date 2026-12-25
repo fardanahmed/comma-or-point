@@ -40,6 +40,7 @@ READERS = {
     "Python float(text)": each(float),
     "Python float(text.replace(',', ''))": each(lambda text: float(text.replace(",", ""))),
     "Python float(text.replace(',', '.'))": each(lambda text: float(text.replace(",", "."))),
+    "Python float(text.replace('.', '').replace(',', '.'))": each(lambda text: float(text.replace(".", "").replace(",", "."))),
     "Babel parse_decimal, en_US": each(lambda text: parse_decimal(text, locale="en_US")),
     "Babel parse_decimal, en_US, strict": each(lambda text: parse_decimal(text, locale="en_US", strict=True)),
     "Babel parse_decimal, de_DE": each(lambda text: parse_decimal(text, locale="de_DE")),
