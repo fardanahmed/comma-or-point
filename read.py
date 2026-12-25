@@ -32,6 +32,10 @@ def pandas(**options):
     return lambda column: numbers(pd.read_csv(csv(column), **options)["amount"].tolist())
 
 
+def polars(**options):
+    return lambda column: numbers(pl.read_csv(csv(column).getvalue().encode(), **options)["amount"].to_list())
+
+
 READERS = {
     "Python float(text)": each(float),
     "Python float(text.replace(',', ''))": each(lambda text: float(text.replace(",", ""))),
@@ -41,10 +45,12 @@ READERS = {
     "Babel parse_decimal, de_DE": each(lambda text: parse_decimal(text, locale="de_DE")),
     "Babel parse_decimal, de_DE, strict": each(lambda text: parse_decimal(text, locale="de_DE", strict=True)),
     "price-parser": each(lambda text: Price.fromstring(text).amount),
+    "price-parser, decimal_separator=','": each(lambda text: Price.fromstring(text, decimal_separator=",").amount),
     "pandas read_csv": pandas(),
     "pandas read_csv, thousands=','": pandas(thousands=","),
     "pandas read_csv, decimal=',', thousands='.'": pandas(decimal=",", thousands="."),
-    "polars read_csv": lambda column: numbers(pl.read_csv(csv(column).getvalue().encode())["amount"].to_list()),
+    "polars read_csv": polars(),
+    "polars read_csv, decimal_comma=True": polars(decimal_comma=True, separator=";"),
 }
 
 if __name__ == "__main__":

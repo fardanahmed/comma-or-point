@@ -9,6 +9,7 @@ import { NumberParser } from '@internationalized/number';
 import accounting from 'accounting';
 import currency from 'currency.js';
 import numeral from 'numeral';
+import 'numeral/locales/de.js';
 import { amount, separator } from './separator.mjs';
 
 // All numbers are kept as whole thousandths, so that nothing gets rounded.
@@ -36,6 +37,15 @@ const postgres = (expression) => async (column) => {
   for (const text of column) out.push(await pg.query(`select (${expression})::text as n`, [text]).then((r) => Number(r.rows[0].n), () => null));
   return out;
 };
+const duckdb = (options) => async (column) => {
+  writeFileSync(file, `amount\n${column.map((text) => `"${text}"`).join('\n')}\n`);
+  try {
+    const rows = (await db.runAndReadAll(`select amount::varchar, typeof(amount) from read_csv('${file}', header = true${options})`)).getRows();
+    return rows.map(([n, type]) => (type === 'VARCHAR' ? null : Number(n)));
+  } catch {
+    return column.map(() => null); // It took the column for numbers and then met one it can't read.
+  }
+};
 const parsers = { us: new NumberParser('en-US'), de: new NumberParser('de-DE') };
 
 const readers = {
@@ -44,22 +54,23 @@ const readers = {
   "JavaScript parseFloat(text.replace(/,/g, ''))": each((text) => parseFloat(text.replace(/,/g, ''))),
   "JavaScript parseFloat(text.replace(',', '.'))": each((text) => parseFloat(text.replace(',', '.'))),
   'numeral': each((text) => numeral(text).value()),
+  'numeral, locale de': each((text) => {
+    numeral.locale('de');
+    const n = numeral(text).value();
+    numeral.locale('en');
+    return n;
+  }),
   'accounting.js unformat': each((text) => accounting.unformat(text)),
+  "accounting.js unformat(text, ',')": each((text) => accounting.unformat(text, ',')),
   'currency.js': each((text) => currency(text).value),
+  "currency.js, decimal: ','": each((text) => currency(text, { decimal: ',' }).value),
   '@internationalized/number, en-US': each((text) => parsers.us.parse(text)),
   '@internationalized/number, de-DE': each((text) => parsers.de.parse(text)),
   'PostgreSQL ::numeric': postgres('$1::text::numeric'),
   'PostgreSQL ::money': postgres('$1::text::money::numeric'),
-  "PostgreSQL to_number(text, '999G999D99')": postgres("to_number($1::text, '999G999D99')"),
-  'DuckDB read_csv': async (column) => {
-    writeFileSync(file, `amount\n${column.map((text) => `"${text}"`).join('\n')}\n`);
-    try {
-      const rows = (await db.runAndReadAll(`select amount::varchar, typeof(amount) from read_csv('${file}', header = true)`)).getRows();
-      return rows.map(([n, type]) => (type === 'VARCHAR' ? null : Number(n)));
-    } catch {
-      return column.map(() => null); // It took the column for numbers and then met one it can't read.
-    }
-  },
+  "PostgreSQL to_number(text, '999G999D999')": postgres("to_number($1::text, '999G999D999')"),
+  'DuckDB read_csv': duckdb(''),
+  "DuckDB read_csv, decimal_separator = ',', thousands = '.'": duckdb(", delim = ';', decimal_separator = ',', thousands = '.'"),
   'separator.mjs of this repository': (column) => {
     const sign = separator(column);
     return column.map((text) => amount(text, sign));
